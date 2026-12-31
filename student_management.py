@@ -33,3 +33,12 @@ def add_student():
                      "Semester": semester, "Department": department})
     save_students(students)
     print("Student added successfully!")
+    
+
+def display_students():
+    students = read_students()
+    if not students:
+        print("No student records found!")
+        return
+    for s in students:
+        print(s)
