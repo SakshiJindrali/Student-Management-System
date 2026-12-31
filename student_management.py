@@ -17,3 +17,19 @@ def save_students(students):
         writer = csv.DictWriter(f, fieldnames=FIELDS)
         writer.writeheader()
         writer.writerows(students)
+        
+
+def add_student():
+    students = read_students()
+    sid = input("Enter Student ID: ")
+    for s in students:
+        if s["ID"] == sid:
+            print("This ID already exists!")
+            return
+    name = input("Enter Student Name: ")
+    semester = input("Enter Semester: ")
+    department = input("Enter Department: ")
+    students.append({"ID": sid, "Name": name,
+                     "Semester": semester, "Department": department})
+    save_students(students)
+    print("Student added successfully!")
